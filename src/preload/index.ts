@@ -1,13 +1,16 @@
-import { contextBridge } from 'electron'
+import { contextBridge, ipcRenderer } from 'electron'
+import type { NotesAPI } from '../shared/notes'
 
-if (!process.contextIsolated) {
-  throw new Error('This preload script can only be used in a context isolated renderer process')
+const notes: NotesAPI = {
+  load: () => ipcRenderer.invoke('notes:load'),
+  save: (library) => ipcRenderer.invoke('notes:save', library),
+  markDirty: (dirty) => ipcRenderer.send('notes:dirty', dirty),
+  onCloseRequested: (callback) => {
+    const listener = (): void => callback()
+    ipcRenderer.on('notes:close-requested', listener)
+    return () => {
+      ipcRenderer.off('notes:close-requested', listener)
+    }
+  }
 }
-
-try {
-  contextBridge.exposeInMainWorld('context', {
-    // TODO
-  })
-} catch (error) {
-  console.error('Failed to expose context to the main world:', error)
-}
+contextBridge.exposeInMainWorld('notes', notes)

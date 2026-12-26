@@ -1,0 +1,11 @@
+extends: ./electron-builder.yml
+appId: com.ptsfdtz.marknotes.preview
+productName: mark-notes-preview
+extraMetadata:
+  name: mark-notes-preview
+  productName: mark-notes-preview
+directories:
+  output: dist/preview
+win:
+  executableName: mark-notes-preview
+  signAndEditExecutable: false

@@ -1,8 +1,7 @@
-import { ElectronAPI } from '@electron-toolkit/preload'
+import type { NotesAPI } from '../shared/notes'
 
 declare global {
   interface Window {
-    // electron: ElectronAPI
-    context: {}
+    notes: NotesAPI
   }
 }

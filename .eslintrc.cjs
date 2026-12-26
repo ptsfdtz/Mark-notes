@@ -1,4 +1,11 @@
 module.exports = {
+  settings: { react: { version: 'detect' } },
+  overrides: [
+    {
+      files: ['test/**/*.mjs'],
+      rules: { '@typescript-eslint/explicit-function-return-type': 'off' }
+    }
+  ],
   extends: [
     'eslint:recommended',
     'plugin:react/recommended',
